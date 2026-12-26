@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Painel | Byte Vision</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+    <a class="logo" href="#inicio" aria-label="Byte Vision">
+         <img src="/logo1.png" width="40" height="40">
+         <img src="/logo2.png" width="150" height="40"> 
+      </a>
+
+    <p class="side-label">GERENCIAMENTO</p>
+
+    <a class="side-link active" href="dashboard.html">
+        ▦ &nbsp; Dashboard
+    </a>
+
+    <a class="side-link" href="#projectForm">
+        📁 &nbsp; Projetos
+    </a>
+
+    <a class="side-link" href="#categoryManager">
+        🏷️ &nbsp; Categorias
+    </a>
+
+    <p class="side-label">ATALHOS</p>
+
+    <a class="side-link" href="../index.html" target="_blank">
+        ↗ &nbsp; Ver site
+    </a>
+
+    <button id="logoutBtn" class="logout">
+        Sair
+    </button>
+</aside>
+        <main class="main">
+            <header class="topbar">
+                <div><span class="eyebrow">PAINEL ADMINISTRATIVO</span>
+                    <h1>Projetos</h1>
+                </div><span id="adminEmail" class="admin-email"></span>
+            </header>
+            
+<section class="stats">
+    <div class="stat-card">
+        <small>Total de projetos</small>
+        <strong id="totalCount">0</strong>
+    </div>
+
+    <div class="stat-card">
+        <small>Publicados</small>
+        <strong id="publishedCount">0</strong>
+    </div>
+
+    <div class="stat-card">
+        <small>Rascunhos</small>
+        <strong id="draftCount">0</strong>
+    </div>
+</section>
+
+<section class="panel chart-panel">
+    <div class="panel-heading">
+        <h2>Visão geral dos projetos</h2>
+        <p>Distribuição entre projetos publicados e rascunhos.</p>
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-item">
+            <div class="chart-label">
+                <span>Publicados</span>
+                <strong id="chartPublishedCount">0</strong>
+            </div>
+            <div class="chart-track">
+                <div id="publishedBar" class="chart-bar published-bar"></div>
+            </div>
+        </div>
+
+        <div class="chart-item">
+            <div class="chart-label">
+                <span>Rascunhos</span>
+                <strong id="chartDraftCount">0</strong>
+            </div>
+            <div class="chart-track">
+                <div id="draftBar" class="chart-bar draft-bar"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+            <div class="content-grid">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2 id="formTitle">Adicionar projeto</h2>
+                        <p>Cadastre e publique projetos no portfólio.</p>
+                    </div>
+                    <form id="projectForm"><input type="hidden" id="projectId"><label>Nome<input id="title"
+                                maxlength="80" required></label><label>
+    Categoria
+    <select id="category" required>
+        <option value="">Selecione uma categoria</option>
+    </select>
+</label><label>Descrição<textarea
+                                id="description" rows="3" maxlength="220"></textarea></label><label>Link do
+                            projeto<input id="projectUrl" type="url"
+                                placeholder="https://..."></label><label>URL da Imagem<input id="imageUrl" type="url"
+                                placeholder="https://exemplo.com/imagem.jpg"></label>
+                        <div id="imagePreview" class="image-preview"><span>Pré-visualização da imagem</span></div><label
+                            class="check"><input id="published" type="checkbox" checked> Publicar no site</label>
+                        <div class="actions"><button class="primary" id="saveBtn">Salvar projeto</button><button
+                                class="secondary" id="cancelBtn" type="button">Limpar</button></div>
+                        <p id="formMessage" class="message"></p>
+                    </form>
+                </section>
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2>Projetos cadastrados</h2>
+                        <p>Edite ou exclua itens.</p>
+                    </div>
+                    <div class="project-filters">
+    <input
+        type="search"
+        id="searchProject"
+        placeholder="Buscar projeto pelo nome..."
+    >
+
+    <select id="filterStatus">
+        <option value="all">Todos os projetos</option>
+        <option value="published">Publicados</option>
+        <option value="draft">Rascunhos</option>
+    </select>
+
+    <select id="filterCategory">
+        <option value="all">Todas as categorias</option>
+    </select>
+</div>
+
+<div id="projectList"></div>
+
+
+<!-- Configurações gerais do site -->
+
+<section class="panel" id="siteSettings">
+    <div class="panel-heading">
+        <h2>Configurações do site</h2>
+        <p>Gerencie as informações públicas da Byte Vision.</p>
+    </div>
+
+    <form id="settingsForm">
+
+        <h3>Identidade da empresa</h3>
+
+        <label>
+            Nome da empresa
+            <input type="text" id="companyName" value="Byte Vision" required>
+        </label>
+
+        <label>
+            Descrição da empresa
+            <textarea id="companyDescription" rows="3"
+                placeholder="Desenvolvimento de sites e sistemas"></textarea>
+        </label>
+
+        <h3>Página inicial</h3>
+
+        <label>
+            Título principal
+            <input type="text" id="heroTitle"
+                placeholder="Tecnologia que transforma ideias">
+        </label>
+
+        <label>
+            Texto principal
+            <textarea id="heroDescription" rows="3"
+                placeholder="Apresente os serviços da Byte Vision"></textarea>
+
+<label>
+    Texto do botão principal
+    <input type="text" id="heroButtonText"
+        value="Quero um projeto">
+</label>
+
+<label>
+    Texto do botão secundário
+    <input type="text" id="heroSecondaryButtonText"
+        value="Ver projetos">
+</label>
+
+<label>
+    Título complementar
+    <input type="text" id="heroTrustTitle"
+        value="Projetos sob medida">
+</label>
+
+<label>
+    Descrição complementar
+    <input type="text" id="heroTrustDescription"
+        value="Do planejamento à entrega">
+</label>
+
+        </label>
+
+        <h3>Contato e redes sociais</h3>
+
+        <label>
+            WhatsApp
+            <input type="text" id="companyWhatsapp"
+                value="5519982228520">
+        </label>
+
+        <label>
+            Instagram
+            <input type="text" id="companyInstagram"
+                value="@bytevision.tech">
+        </label>
+
+        <label>
+            E-mail
+            <input type="email" id="companyEmail"
+                placeholder="Digite o e-mail">
+        </label>
+
+        <h3>Rodapé</h3>
+
+        <label>
+            Texto do rodapé
+            <textarea id="footerText" rows="2"
+                placeholder="© Byte Vision - Todos os direitos reservados"></textarea>
+        </label>
+
+        <h3>SEO — Google</h3>
+
+        <label>
+            Título SEO
+            <input type="text" id="seoTitle"
+                placeholder="Byte Vision | Desenvolvimento de Sites">
+        </label>
+
+        <label>
+            Descrição SEO
+            <textarea id="seoDescription" rows="3"
+                placeholder="Descrição que aparecerá nos resultados do Google"></textarea>
+        </label>
+
+        <button type="submit" class="primary">
+            Salvar configurações
+        </button>
+
+        <p id="settingsMessage" class="message"></p>
+
+    </form>
+</section>
+
+
+
+<!-- Histórico de atividades -->
+<section class="panel" id="activityHistory">
+    <div class="panel-heading">
+        <h2>Histórico de atividades</h2>
+        <p>Acompanhe as operações realizadas no painel administrativo.</p>
+    </div>
+
+    <div id="activityList">
+        Carregando histórico...
+    </div>
+</section>
+
+
+<section class="panel category-panel" id="categoryManager">
+    <div class="panel-heading">
+        <h2>Gerenciar categorias</h2>
+        <p>Cadastre e organize as categorias dos projetos.</p>
+    </div>
+
+    <form id="categoryForm">
+        <label>
+            Nome da categoria
+            <input
+                type="text"
+                id="categoryName"
+                maxlength="50"
+                placeholder="Ex: Sistemas Web"
+                required
+            >
+        </label>
+
+        <button type="submit" class="primary" id="categorySaveBtn">
+            Adicionar categoria
+        </button>
+
+        <p id="categoryMessage" class="message"></p>
+    </form>
+
+    <div id="categoryList"></div>
+</section>
+
+                </section>
+            </div>
+        </main>
+    </div>
+    
+<!-- Modal de detalhes do projeto -->
+<div id="projectModal" class="project-modal">
+    <div class="project-modal-content">
+
+        <button id="closeProjectModal" class="modal-close">
+            &times;
+        </button>
+
+        <h2>Detalhes do projeto</h2>
+
+        <img id="detailImage" src="" alt="Imagem do projeto">
+
+        <h3 id="detailTitle"></h3>
+
+        <p>
+            <strong>Categoria:</strong>
+            <span id="detailCategory"></span>
+        </p>
+
+        <p>
+            <strong>Descrição:</strong>
+        </p>
+        <p id="detailDescription"></p>
+
+        <p>
+            <strong>Status:</strong>
+            <span id="detailStatus"></span>
+        </p>
+
+        <p>
+            <strong>Criado em:</strong>
+            <span id="detailCreated"></span>
+        </p>
+
+        <p>
+            <strong>Última atualização:</strong>
+            <span id="detailUpdated"></span>
+        </p>
+
+        <a id="detailLink" href="#" target="_blank"
+           rel="noopener noreferrer">
+            Acessar projeto
+        </a>
+
+    </div>
+</div>
+
+    <script type="module" src="dashboard.js"></script>
+</body>
+
+</html>
